@@ -20,7 +20,6 @@ const App = () => {
   
   useEffect(() => {
     document.documentElement.classList.add(theme);
-    console.log(theme);
   }, [theme]);
 
   return (

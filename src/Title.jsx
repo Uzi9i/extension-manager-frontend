@@ -13,7 +13,7 @@ const Title = ({ handleTheme, theme }) => {
             id="logo"
             src={logo}
             alt="Extentions"
-            className="opacity-100 cursor-pointer"
+            className="opacity-100 cursor-pointer "
           />
           <button
             id="toggle"

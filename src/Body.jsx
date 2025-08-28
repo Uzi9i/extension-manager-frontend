@@ -1,12 +1,15 @@
 import data from "../data.json";
 import { useState, useRef, useEffect } from "react";
 
-const Body = ({ handleTheme, theme }) => {
+const Body = () => {
   const [isActive, setIsActive] = useState({
     all: true,
     active: false,
     inactive: false,
   });
+
+  const [my_data, setData] = useState(data);
+
   const firstBtnRef = useRef([]);
   const secondBtnRef = useRef([]);
   const thirdBtnRef = useRef([]);
@@ -36,9 +39,26 @@ const Body = ({ handleTheme, theme }) => {
   };
 
   const handleExtentionRemoval = (e) => {
-    console.log(e.target);
+    console.log(e.target.id);
+    setData((prev) => prev.filter((item) => item.name != e.target.id));
   };
-  useEffect(() => {}, [isActive]);
+  const handleToggle = (e) => {
+    setData((prev) =>
+      prev.map((item) => {
+        if (item.name === e.target.id) {
+          if (item.isActive == true) return { ...item, isActive: false };
+          else {
+            return { ...item, isActive: true };
+          }
+        } else {
+          return item;
+        }
+      })
+    );
+  };
+  console.log(my_data);
+
+  // useEffect(() => {setData()}, [my_data]);
 
   return (
     <section>
@@ -111,10 +131,10 @@ const Body = ({ handleTheme, theme }) => {
 
       <div
         id="extentions"
-        className="flex flex-col mx-[6%] md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-5 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-5 items-center justify-center mb-25"
+        className="flex flex-col mx-[6%] md:grid md:grid-cols-2 md:gap-x-5 md:gap-y-5 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-5 items-center justify-center mb-25 min-h-[57vh]"
       >
         {/* mapping */}
-        {data.map(
+        {my_data.map(
           (items, i) =>
             (all || items.isActive == active) && (
               <div
@@ -135,7 +155,7 @@ const Body = ({ handleTheme, theme }) => {
                   className=" flex justify-between items-center mt-16"
                 >
                   <button
-                    id="remove"
+                    id={items.name}
                     className="border-1 border-neutral-400 px-6 rounded-full py-2 bg-neutral-50 hover:bg-red-400 cursor-pointer focus:border-red-400 font-semibold dark:bg-gray-800 dark:hover:bg-red-400 dark:hover:text-blue-950 transition-all"
                     onClick={handleExtentionRemoval}
                   >
@@ -143,16 +163,12 @@ const Body = ({ handleTheme, theme }) => {
                   </button>
                   <label className="inline-flex items-center">
                     <input
+                      id={items.name}
                       type="checkbox"
                       name=""
-                      id=""
                       className="sr-only peer"
                       checked={items.isActive}
-                      onClick={() =>
-                        items.isActive
-                          ? (items.isActive = false)
-                          : (items.isActive = true)
-                      }
+                      onChange={handleToggle}
                     />
                     <div className="relative w-9 h-5 rounded-full bg-gray-300 peer-focus:border-1 border-1 border-transparent peer-focus:border-black peer-hover:cursor-pointer after:content[''] after:absolute after:top-[1px] after:start-[1px] after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-all peer-checked:bg-red-400 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"></div>
                   </label>

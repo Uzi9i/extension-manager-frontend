@@ -1,5 +1,5 @@
 import data from "../data.json";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 const Body = () => {
   const [isActive, setIsActive] = useState({
@@ -39,7 +39,6 @@ const Body = () => {
   };
 
   const handleExtentionRemoval = (e) => {
-    console.log(e.target.id);
     setData((prev) => prev.filter((item) => item.name != e.target.id));
   };
   const handleToggle = (e) => {
@@ -56,9 +55,7 @@ const Body = () => {
       })
     );
   };
-  console.log(my_data);
 
-  // useEffect(() => {setData()}, [my_data]);
 
   return (
     <section>
